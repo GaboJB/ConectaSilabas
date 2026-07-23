@@ -33,7 +33,12 @@ function enviarRespuesta() {
         .innerText
         .toLowerCase();
 
-    if (respuesta.startsWith(terminacion)) {
+    let opciones = terminacion.split(" o ");
+
+if (
+    respuesta.startsWith(opciones[0].toLowerCase()) ||
+    respuesta.startsWith(opciones[1].toLowerCase())
+) {
 
         alert("✅ Correcto");
         
@@ -54,11 +59,20 @@ document.getElementById("puntos").innerText =
         document.getElementById("palabra").innerText =
             respuesta.toUpperCase();
 
-        let nuevaTerminacion =
-            respuesta.slice(-3).toUpperCase();
+document.getElementById("historial").innerHTML +=
+    "<br>" + respuesta.toUpperCase();
+    
+        let terminacion2 =
+    respuesta.slice(-2).toUpperCase();
+
+let terminacion3 =
+    respuesta.slice(-3).toUpperCase();
+
+document.getElementById("terminacion").innerText =
+    terminacion2 + " o " + terminacion3;
 
         document.getElementById("terminacion").innerText =
-            nuevaTerminacion;
+    terminacion2 + " o " + terminacion3;
 
         document.querySelector("input").value = "";
 
