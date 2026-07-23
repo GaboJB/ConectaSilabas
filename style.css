@@ -30,3 +30,11 @@ button{
     font-size: 18px;
     margin-top: 15px;
 }
+
+#historial{
+    margin-top:20px;
+    border:1px solid black;
+    padding:10px;
+    min-height:100px;
+    text-align:left;
+}
